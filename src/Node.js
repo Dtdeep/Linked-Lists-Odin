@@ -23,6 +23,3 @@ export default class Node {
     return this.#next;
   }
 }
-
-const mikay = new Node("cat", null);
-console.log(mikay.value);
