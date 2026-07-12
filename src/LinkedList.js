@@ -21,9 +21,11 @@ export default class LinkedList {
   at(index) {
     let currentNode = this.#head;
     for (let i = 0; i < index; i++) {
+      if (currentNode == null) {
+        return undefined;
+      }
       currentNode = currentNode.next;
     }
-
     return currentNode.value;
   }
 

@@ -100,4 +100,7 @@ describe("Testing at, pop, contains, findIndex", () => {
   test("the at method should return the correct value", () => {
     expect(list.at(3)).toBe("three");
   });
+  test("If there is no node in the given index, should return undefined", () => {
+    expect(list.at(6)).toBe(undefined);
+  });
 });
