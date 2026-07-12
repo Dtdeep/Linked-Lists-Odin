@@ -29,6 +29,12 @@ export default class LinkedList {
     return currentNode.value;
   }
 
+  pop() {
+    const oldHead = this.#head;
+    this.#head = oldHead.next;
+    return oldHead.value;
+  }
+
   append(value) {
     if (this.#head == null) {
       this.prepend(value);

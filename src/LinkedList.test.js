@@ -1,6 +1,6 @@
 import LinkedList from "./LinkedList";
 
-describe.skip("Test the prepend in LinkedList", () => {
+describe("Test the prepend in LinkedList", () => {
   const list = new LinkedList();
   const mockPrepend = jest
     .fn()
@@ -44,7 +44,7 @@ describe.skip("Test the prepend in LinkedList", () => {
   });
 });
 
-describe.skip("Test the append method of the linkedList", () => {
+describe("Test the append method of the linkedList", () => {
   const list = new LinkedList();
 
   const mockAppend = jest
@@ -87,6 +87,9 @@ describe("Testing at, pop, contains, findIndex", () => {
   list.append("two");
   list.append("three");
   list.prepend("zero");
+  const mockEdit = jest.fn().mockImplementationOnce(() => {
+    return list.pop();
+  });
 
   test("the at method should return the correct value", () => {
     expect(list.at(0)).toBe("zero");
@@ -102,5 +105,13 @@ describe("Testing at, pop, contains, findIndex", () => {
   });
   test("If there is no node in the given index, should return undefined", () => {
     expect(list.at(6)).toBe(undefined);
+  });
+
+  test("Pop should return the head", () => {
+    expect(mockEdit()).toBe("zero");
+  });
+
+  test("Pop should delete the head, zero should no longer be the head and now replaced by 1", () => {
+    expect(list.head.value).toBe("one");
   });
 });
