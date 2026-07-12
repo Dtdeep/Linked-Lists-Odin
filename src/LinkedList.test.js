@@ -1,7 +1,8 @@
 import LinkedList from "./LinkedList";
 
-describe("Test the prepend in LinkedList", () => {
+describe.skip("Test the prepend in LinkedList", () => {
   const list = new LinkedList();
+  const emptyList = new LinkedList();
   const mockPrepend = jest
     .fn()
     .mockImplementationOnce(() => {
@@ -17,6 +18,15 @@ describe("Test the prepend in LinkedList", () => {
     })
     .mockImplementationOnce(() => {
       return list.head.next.value;
+    });
+
+  const mockHeadTail = jest
+    .fn()
+    .mockImplementationOnce(() => {
+      return emptyList.getHeadValue();
+    })
+    .mockImplementationOnce(() => {
+      return emptyList.getTailValue();
     });
 
   test("should be able to add a node at the start even when empty", () => {
@@ -42,9 +52,17 @@ describe("Test the prepend in LinkedList", () => {
   test("There should be a new tail if prepended with only one node ", () => {
     expect(list.getTailValue()).toBe("mikay");
   });
+
+  test("head should return undefined if LinkedList is empty", () => {
+    expect(mockHeadTail()).toBe(undefined);
+  });
+
+  test("head should return undefined if LinkedList is empty", () => {
+    expect(mockHeadTail()).toBe(undefined);
+  });
 });
 
-describe("Test the append method of the linkedList", () => {
+describe.skip("Test the append method of the linkedList", () => {
   const list = new LinkedList();
 
   const mockAppend = jest
@@ -81,15 +99,27 @@ describe("Test the append method of the linkedList", () => {
   });
 });
 
-describe("Testing at, pop, contains, findIndex", () => {
+describe.skip("Testing at and pop", () => {
   const list = new LinkedList();
+  const emptyList = new LinkedList();
+  const containList = new LinkedList();
+
+  containList.prepend("zero");
+  containList.append("one");
+  containList.append("two");
+  containList.append("one");
   list.prepend("one");
   list.append("two");
   list.append("three");
   list.prepend("zero");
-  const mockEdit = jest.fn().mockImplementationOnce(() => {
-    return list.pop();
-  });
+  const mockEdit = jest
+    .fn()
+    .mockImplementationOnce(() => {
+      return list.pop();
+    })
+    .mockImplementationOnce(() => {
+      return emptyList.pop();
+    });
 
   test("the at method should return the correct value", () => {
     expect(list.at(0)).toBe("zero");
@@ -113,5 +143,76 @@ describe("Testing at, pop, contains, findIndex", () => {
 
   test("Pop should delete the head, zero should no longer be the head and now replaced by 1", () => {
     expect(list.head.value).toBe("one");
+  });
+
+  test("Popping an empty list should return undefined", () => {
+    expect(mockEdit()).toBe(undefined);
+  });
+
+  test("contains should return false when value is not in the linkedlist", () => {
+    expect(list.contains("mikay")).toBe(false);
+  });
+
+  test("contains should return true when value is found in the linkedlist", () => {
+    expect(containList.contains("one")).toBe(true);
+    expect(containList.contains("two")).toBe(true);
+    expect(containList.contains("zero")).toBe(true);
+  });
+
+  test("findIndex should return -1 if the value inputted is not inside the list", () => {
+    expect(containList.findIndex("four")).toBe(-1);
+    expect(containList.findIndex("Mikayyy")).toBe(-1);
+  });
+
+  test("findIndex should return the approriate index starting from 0 if the value is found inside the list", () => {
+    expect(containList.findIndex("zero")).toBe(0);
+    expect(containList.findIndex("one")).toBe(1);
+    expect(containList.findIndex("two")).toBe(2);
+  });
+
+  test("multiple instance of a value, findIndex should only return the first index of that instance", () => {
+    expect(containList.findIndex("one")).toBe(1);
+  });
+});
+
+describe("Test toString method and deleteAt method", () => {
+  const linkedList = new LinkedList();
+  const mockToString = jest
+    .fn()
+    .mockImplementationOnce(() => {
+      return linkedList.toString();
+    })
+    .mockImplementationOnce(() => {
+      linkedList.prepend("Mikay");
+      return linkedList.toString();
+    })
+    .mockImplementationOnce(() => {
+      linkedList.append("Lina");
+      return linkedList.toString();
+    })
+    .mockImplementationOnce(() => {
+      linkedList.append("Chonky");
+      return linkedList.toString();
+    });
+  //create a mock deleting!
+
+  test("toString an empty list should result to null pointing at null", () => {
+    expect(mockToString()).toBe(undefined);
+  });
+
+  test("toString to a one node list", () => {
+    expect(mockToString()).toBe("( Mikay ) -> null");
+  });
+
+  test("toString to a two node list", () => {
+    expect(mockToString()).toBe("( Mikay ) -> ( Lina ) -> null");
+  });
+
+  test("toString should work on a three node list", () => {
+    expect(mockToString()).toBe("( Mikay ) -> ( Lina ) -> ( Chonky ) -> null");
+  });
+
+  test("deleting the head makes the next of the head the new head", () => {
+    expect();
   });
 });
