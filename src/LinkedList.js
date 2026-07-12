@@ -18,6 +18,14 @@ export default class LinkedList {
     return currentNode;
   }
 
+  getHeadValue() {
+    return this.#head.value;
+  }
+
+  getTailValue() {
+    return this.tail.value;
+  }
+
   at(index) {
     let currentNode = this.#head;
     for (let i = 0; i < index; i++) {

@@ -40,7 +40,7 @@ describe("Test the prepend in LinkedList", () => {
   });
 
   test("There should be a new tail if prepended with only one node ", () => {
-    expect(list.tail.value).toBe("mikay");
+    expect(list.getTailValue()).toBe("mikay");
   });
 });
 
@@ -77,7 +77,7 @@ describe("Test the append method of the linkedList", () => {
   });
 
   test("Appending in existing list should be placed to the end [3]", () => {
-    expect(list.tail.value).toBe("Lina");
+    expect(list.getTailValue()).toBe("Lina");
   });
 });
 
