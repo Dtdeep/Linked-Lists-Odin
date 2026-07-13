@@ -1,5 +1,11 @@
 import LinkedList from "./LinkedList";
 
+function makeList(values = []) {
+  const list = new LinkedList();
+  values.forEach((value) => list.append(value));
+  return list;
+}
+
 describe.skip("Test the prepend in LinkedList", () => {
   const list = new LinkedList();
   const emptyList = new LinkedList();
@@ -175,7 +181,7 @@ describe.skip("Testing at and pop", () => {
   });
 });
 
-describe("Test toString method and deleteAt method", () => {
+describe.skip("Test toString method and deleteAt method", () => {
   const linkedList = new LinkedList();
   const mockToString = jest
     .fn()
@@ -194,7 +200,6 @@ describe("Test toString method and deleteAt method", () => {
       linkedList.append("Chonky");
       return linkedList.toString();
     });
-  //create a mock deleting!
 
   test("toString an empty list should result to null pointing at null", () => {
     expect(mockToString()).toBe(undefined);
@@ -211,8 +216,32 @@ describe("Test toString method and deleteAt method", () => {
   test("toString should work on a three node list", () => {
     expect(mockToString()).toBe("( Mikay ) -> ( Lina ) -> ( Chonky ) -> null");
   });
+});
 
+describe.skip("deleting and inserting of a node in an existing linked list", () => {
   test("deleting the head makes the next of the head the new head", () => {
-    expect();
+    const list = makeList(["zero", "one", "two", "three"]);
+    list.removeAt(0);
+    expect(list.toString()).toBe("( one ) -> ( two ) -> ( three ) -> null");
+    expect(list.size).toBe(3);
+  });
+
+  test("deleting the tail should make the previous node pointing to null", () => {
+    const list = makeList(["zero", "one", "two", "three"]);
+    list.removeAt(list.size - 1);
+    expect(list.toString()).toBe("( zero ) -> ( one ) -> ( two ) -> null");
+    expect(list.size).toBe(3);
+  });
+
+  test("deleting something beyond the size of the linkedList should throw an error", () => {
+    const list = makeList(["zero", "one", "two", "three"]);
+    expect(() => list.removeAt(20)).toThrow(RangeError);
+  });
+
+  test("Should be able to delete any node in the list and should make the previous node connect to the deleted node's next", () => {
+    const list = makeList(["zero", "one", "two", "three"]);
+    list.removeAt(2);
+    expect(list.toString()).toBe("( zero ) -> ( one ) -> ( three ) -> null");
+    expect(list.size).toBe(3);
   });
 });

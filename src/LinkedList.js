@@ -50,6 +50,7 @@ export default class LinkedList {
     }
     const oldHead = this.#head;
     this.#head = oldHead.next;
+    this.#size--;
     return oldHead.value;
   }
 
@@ -108,5 +109,24 @@ export default class LinkedList {
       message += `( ${currentNode.value} ) -> `;
     }
     return message + "null";
+  }
+
+  removeAt(index) {
+    if (index === 0) {
+      this.pop();
+      return;
+    }
+
+    let currentNode = this.#head;
+    let previousNode = "";
+    for (let i = 0; i < index; i++) {
+      if (currentNode == null) {
+        throw new RangeError("Out of bounds");
+      }
+      previousNode = currentNode;
+      currentNode = currentNode.next;
+    }
+    previousNode.next = currentNode.next;
+    this.#size--;
   }
 }
