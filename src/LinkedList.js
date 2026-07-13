@@ -129,4 +129,46 @@ export default class LinkedList {
     previousNode.next = currentNode.next;
     this.#size--;
   }
+
+  insertAt(index, ...values) {
+    if (index >= this.size) {
+      throw new RangeError();
+    }
+    let currentNode = this.#head;
+    let previousNode = "";
+    const nodeArray = [];
+    for (let i = 0; i < index; i++) {
+      if (currentNode == null) {
+        throw new RangeError("Out of bounds");
+      }
+      previousNode = currentNode;
+      currentNode = currentNode.next;
+    }
+    for (let i = 0; i < values.length; i++) {
+      const node = new Node(values[i]); //neg one, neg two
+      nodeArray.push(node);
+      this.#size++;
+    }
+    //currentNode: this.#head;
+    //previousNode: ""
+    for (let i = 0; i < nodeArray.length; i++) {
+      if (currentNode === this.#head && i == 0) {
+        this.#head = nodeArray[0];
+      }
+      if (previousNode && i == 0) {
+        previousNode.next = nodeArray[0];
+      }
+      if (i === nodeArray.length - 1) {
+        nodeArray[i].next = currentNode;
+        console.log(
+          "successfully connected",
+          nodeArray[i].value,
+          "to",
+          currentNode.value,
+        );
+      } else {
+        nodeArray[i].next = nodeArray[i + 1];
+      }
+    }
+  }
 }

@@ -245,3 +245,52 @@ describe.skip("deleting and inserting of a node in an existing linked list", () 
     expect(list.size).toBe(3);
   });
 });
+
+//create test for insertAt and make it work!
+
+describe("tests for insertAt", () => {
+  let list = "";
+  beforeEach(() => {
+    list = makeList(["zero", "one", "two", "three"]);
+  });
+
+  test("inserting at the start should make node the new head", () => {
+    list.insertAt(0, "negative one");
+    expect(list.head.value).toBe("negative one");
+  });
+
+  test("inserting at the start with multiple nodes should make the first value the head and connect the values together", () => {
+    list.insertAt(0, "neg one", "neg two");
+    expect(list.head.value).toBe("neg one");
+    expect(list.toString()).toBe(
+      "( neg one ) -> ( neg two ) -> ( zero ) -> ( one ) -> ( two ) -> ( three ) -> null",
+    );
+  });
+
+  test("Inserting at the end should make the new inserted node reference to the last node", () => {
+    list.insertAt(list.size - 1, "poor");
+    expect(list.toString()).toBe(
+      "( zero ) -> ( one ) -> ( two ) -> ( poor ) -> ( three ) -> null",
+    );
+  });
+
+  test("Inserting multiple nodes at the end should make the last new inserted node reference to the tail of the linked list", () => {
+    list.insertAt(list.size - 1, "cat", "mikay");
+    expect(list.toString()).toBe(
+      "( zero ) -> ( one ) -> ( two ) -> ( cat ) -> ( mikay ) -> ( three ) -> null",
+    );
+    expect(list.size).toBe(6);
+  });
+
+  test("Inserting multiple nodes at every part of the linked list should work", () => {
+    list.insertAt(2, "baho", "mikay", "cat");
+    expect(list.toString()).toBe(
+      "( zero ) -> ( one ) -> ( baho ) -> ( mikay ) -> ( cat ) -> ( two ) -> ( three ) -> null",
+    );
+    expect(list.size).toBe(7);
+  });
+
+  test("Inserting at index equal to or greater than the size of the linked list should throw an error", () => {
+    expect(() => list.insertAt(4, "legal value")).toThrow(RangeError);
+  });
+});
