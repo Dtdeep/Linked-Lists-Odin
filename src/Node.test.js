@@ -51,3 +51,18 @@ describe("Testing the node's next", () => {
     expect(nullNode2.next).toBe(null);
   });
 });
+
+describe.only("Testing Node's keys", () => {
+  let node1 = null;
+  beforeEach(() => {
+    node1 = new Node("mikay", null, "cat1");
+    console.log(node1.key);
+  });
+  test("already initialized key should be readable", () => {
+    expect(node1.key).toBe("cat1");
+  });
+  test("already initialized key should be changable", () => {
+    node1.key = "bahoCat1";
+    expect(node1.key).toBe("bahoCat1");
+  });
+});
