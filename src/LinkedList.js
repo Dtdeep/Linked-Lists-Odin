@@ -63,7 +63,7 @@ export default class LinkedList {
     while (currentNode.next != null) {
       currentNode = currentNode.next;
     }
-    currentNode.next = new Node(null, value);
+    currentNode.next = new Node(key, value);
     this.#size++;
   }
 
@@ -102,11 +102,11 @@ export default class LinkedList {
       return undefined;
     }
     let currentNode = this.#head;
-    let message = `( ${this.getHeadValue()} ) -> `;
+    let message = `( ${currentNode.key} : ${this.getHeadValue()} ) -> `;
     while (currentNode.next != null) {
       currentNode = currentNode.next;
 
-      message += `( ${currentNode.value} ) -> `;
+      message += `( ${currentNode.key} : ${currentNode.value} ) -> `;
     }
     return message + "null";
   }
@@ -128,6 +128,15 @@ export default class LinkedList {
     }
     previousNode.next = currentNode.next;
     this.#size--;
+  }
+
+  hasKey(key) {
+    let currentNode = this.#head;
+    while (currentNode != null) {
+      if (currentNode.key === key) return true;
+      currentNode = currentNode.next;
+    }
+    return false;
   }
 
   insertAt(index, ...values) {

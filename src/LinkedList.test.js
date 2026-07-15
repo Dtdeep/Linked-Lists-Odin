@@ -14,8 +14,17 @@ describe.only("Test prepend and append to support node 'key' field", () => {
     list.append("cat2", "Lina");
     list.append("cat3", "Tilapio");
   });
+
+  console.log(list.toString());
   test("Test the head should have a key", () => {
     expect(list.head.key).toBe("cat1");
+  });
+  test("method hasKey should work", () => {
+    expect(list.hasKey("cat1")).toBe(true);
+    expect(list.hasKey("KSJJSJ")).toBe(false);
+
+    expect(list.hasKey("cat3")).toBe(true);
+    expect(list.hasKey("cat2")).toBe(true);
   });
 
   test("adding a new head should have the new key", () => {
