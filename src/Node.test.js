@@ -1,7 +1,7 @@
 import Node from "../src/Node.js";
 
 describe("Testing the node's values", () => {
-  const node1 = new Node("Mikay", null);
+  const node1 = new Node(null, "Mikay", null);
   const nullNode = new Node();
 
   const editingValue = jest
@@ -28,8 +28,8 @@ describe("Testing the node's values", () => {
 describe("Testing the node's next", () => {
   const nullNode2 = new Node();
 
-  const node2 = new Node("Lina", null);
-  const node3 = new Node("Chonky", node2);
+  const node2 = new Node(null, "Lina", null);
+  const node3 = new Node(null, "Chonky", node2);
 
   const editNext = jest
     .fn()
@@ -52,10 +52,10 @@ describe("Testing the node's next", () => {
   });
 });
 
-describe.only("Testing Node's keys", () => {
+describe("Testing Node's keys", () => {
   let node1 = null;
   beforeEach(() => {
-    node1 = new Node("mikay", null, "cat1");
+    node1 = new Node("cat1", "mikay", null);
     console.log(node1.key);
   });
   test("already initialized key should be readable", () => {

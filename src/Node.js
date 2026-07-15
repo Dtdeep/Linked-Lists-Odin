@@ -3,7 +3,7 @@ export default class Node {
   #value = null;
   #next = null;
 
-  constructor(value = null, next = null, key = null) {
+  constructor(key = null, value = null, next = null) {
     this.#key = key;
     this.#value = value;
     this.#next = next;
