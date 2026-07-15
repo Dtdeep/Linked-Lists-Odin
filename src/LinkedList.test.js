@@ -6,6 +6,24 @@ function makeList(values = []) {
   return list;
 }
 
+describe.only("Test prepend and append to support node 'key' field", () => {
+  let list = "";
+  beforeEach(() => {
+    list = new LinkedList();
+    list.append("cat1", "Mikay");
+    list.append("cat2", "Lina");
+    list.append("cat3", "Tilapio");
+  });
+  test("Test the head should have a key", () => {
+    expect(list.head.key).toBe("cat1");
+  });
+
+  test("adding a new head should have the new key", () => {
+    list.prepend("cat0", "TIKSS");
+    expect(list.head.key).toBe("cat0");
+  });
+});
+
 describe("Test the prepend values and next in LinkedList", () => {
   const list = new LinkedList();
   const emptyList = new LinkedList();
