@@ -54,22 +54,22 @@ export default class LinkedList {
     return oldHead.value;
   }
 
-  append(value) {
+  append(key, value) {
     if (this.#head == null) {
-      this.prepend(value);
+      this.prepend(key, value);
       return;
     }
     let currentNode = this.#head;
     while (currentNode.next != null) {
       currentNode = currentNode.next;
     }
-    currentNode.next = new Node(value);
+    currentNode.next = new Node(null, value);
     this.#size++;
   }
 
-  prepend(value) {
+  prepend(key, value) {
     const oldHead = this.#head;
-    this.#head = new Node(value, oldHead);
+    this.#head = new Node(key, value, oldHead);
     this.#size++;
   }
 
@@ -145,7 +145,7 @@ export default class LinkedList {
       currentNode = currentNode.next;
     }
     for (let i = 0; i < values.length; i++) {
-      const node = new Node(values[i]); //neg one, neg two
+      const node = new Node(null, values[i]); //neg one, neg two
       nodeArray.push(node);
       this.#size++;
     }

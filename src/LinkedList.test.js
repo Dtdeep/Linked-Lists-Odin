@@ -2,24 +2,24 @@ import LinkedList from "./LinkedList";
 
 function makeList(values = []) {
   const list = new LinkedList();
-  values.forEach((value) => list.append(value));
+  values.forEach((value) => list.append(null, value));
   return list;
 }
 
-describe.skip("Test the prepend in LinkedList", () => {
+describe("Test the prepend values and next in LinkedList", () => {
   const list = new LinkedList();
   const emptyList = new LinkedList();
   const mockPrepend = jest
     .fn()
     .mockImplementationOnce(() => {
-      list.prepend("mikay");
+      list.prepend(null, "mikay");
       return list.head.value;
     })
     .mockImplementationOnce(() => {
       return list.head.next;
     })
     .mockImplementationOnce(() => {
-      list.prepend("chonky");
+      list.prepend(null, "chonky");
       return list.head.value;
     })
     .mockImplementationOnce(() => {
@@ -68,21 +68,21 @@ describe.skip("Test the prepend in LinkedList", () => {
   });
 });
 
-describe.skip("Test the append method of the linkedList", () => {
+describe("Test the append method of the linkedList", () => {
   const list = new LinkedList();
 
   const mockAppend = jest
     .fn()
     .mockImplementationOnce(() => {
-      list.append("Desthiny");
+      list.append(null, "Desthiny");
       return list.head.value;
     })
     .mockImplementationOnce(() => {
-      list.append("Mikay");
+      list.append(null, "Mikay");
       return list.head.next.value;
     })
     .mockImplementationOnce(() => {
-      list.append("Lina");
+      list.append(null, "Lina");
       return list.head.next.next.value;
     });
 
@@ -105,19 +105,19 @@ describe.skip("Test the append method of the linkedList", () => {
   });
 });
 
-describe.skip("Testing at and pop", () => {
+describe("Testing at and pop", () => {
   const list = new LinkedList();
   const emptyList = new LinkedList();
   const containList = new LinkedList();
 
-  containList.prepend("zero");
-  containList.append("one");
-  containList.append("two");
-  containList.append("one");
-  list.prepend("one");
-  list.append("two");
-  list.append("three");
-  list.prepend("zero");
+  containList.prepend(null, "zero");
+  containList.append(null, "one");
+  containList.append(null, "two");
+  containList.append(null, "one");
+  list.prepend(null, "one");
+  list.append(null, "two");
+  list.append(null, "three");
+  list.prepend(null, "zero");
   const mockEdit = jest
     .fn()
     .mockImplementationOnce(() => {
@@ -181,7 +181,7 @@ describe.skip("Testing at and pop", () => {
   });
 });
 
-describe.skip("Test toString method and deleteAt method", () => {
+describe("Test toString method and deleteAt method", () => {
   const linkedList = new LinkedList();
   const mockToString = jest
     .fn()
@@ -189,15 +189,15 @@ describe.skip("Test toString method and deleteAt method", () => {
       return linkedList.toString();
     })
     .mockImplementationOnce(() => {
-      linkedList.prepend("Mikay");
+      linkedList.prepend(null, "Mikay");
       return linkedList.toString();
     })
     .mockImplementationOnce(() => {
-      linkedList.append("Lina");
+      linkedList.append(null, "Lina");
       return linkedList.toString();
     })
     .mockImplementationOnce(() => {
-      linkedList.append("Chonky");
+      linkedList.append(null, "Chonky");
       return linkedList.toString();
     });
 
@@ -218,7 +218,7 @@ describe.skip("Test toString method and deleteAt method", () => {
   });
 });
 
-describe.skip("deleting and inserting of a node in an existing linked list", () => {
+describe("deleting and inserting of a node in an existing linked list", () => {
   test("deleting the head makes the next of the head the new head", () => {
     const list = makeList(["zero", "one", "two", "three"]);
     list.removeAt(0);
