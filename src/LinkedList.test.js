@@ -16,10 +16,10 @@ describe.only("Test prepend and append to support node 'key' field", () => {
   });
 
   console.log(list.toString());
-  test("Test the head should have a key", () => {
+  test("1 Test the head should have a key", () => {
     expect(list.head.key).toBe("cat1");
   });
-  test("method hasKey should work", () => {
+  test("2 method hasKey should work", () => {
     expect(list.hasKey("cat1")).toBe(true);
     expect(list.hasKey("KSJJSJ")).toBe(false);
 
@@ -27,9 +27,17 @@ describe.only("Test prepend and append to support node 'key' field", () => {
     expect(list.hasKey("cat2")).toBe(true);
   });
 
-  test("adding a new head should have the new key", () => {
+  test("3 adding a new head should have the new key", () => {
     list.prepend("cat0", "TIKSS");
     expect(list.head.key).toBe("cat0");
+  });
+
+  test("4 the editValue method should work", () => {
+    list.editValue("cat1", "Baho Mikat");
+    expect(list.head.value).toBe("Baho Mikat");
+    expect(list.editValue("BAHOKAT", "miaky")).toBe(undefined);
+    list.editValue("cat3", "SIOPAO");
+    expect(list.getTailValue()).toBe("SIOPAO");
   });
 });
 

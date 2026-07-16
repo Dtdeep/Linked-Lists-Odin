@@ -138,7 +138,18 @@ export default class LinkedList {
     }
     return false;
   }
-
+  
+  editValue(key, newValue) {
+    if (!this.hasKey(key)) return undefined;
+    let currentNode = this.#head;
+    while (currentNode != null) {
+      if (currentNode.key === key) {
+        currentNode.value = newValue;
+        return;
+      }
+      currentNode = currentNode.next;
+    }
+  }
   insertAt(index, ...values) {
     if (index >= this.size) {
       throw new RangeError();
