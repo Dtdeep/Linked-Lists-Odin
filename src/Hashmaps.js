@@ -109,8 +109,13 @@ export default class Hashmap {
     if (keyExists) {
       const indexOfKey = bucket.findIndexOfKey(key);
       bucket.removeAt(indexOfKey);
+      this.#numberOfNodes--;
       return true;
     }
     return false;
+  }
+
+  get length() {
+    return this.#numberOfNodes;
   }
 }

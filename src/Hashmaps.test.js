@@ -145,4 +145,12 @@ describe("Hashmap other methods testing", () => {
     expect(hashmap.has("zero")).toBe(false);
     expect(hashmap.has("rama")).toBe(false);
   });
+
+  test("10 The length should be correct", () => {
+    expect(hashmap.length).toBe(7);
+    hashmap.set("aslsdjf", 345345);
+    expect(hashmap.length).toBe(8);
+    hashmap.remove("three");
+    expect(hashmap.length).toBe(7);
+  });
 });
