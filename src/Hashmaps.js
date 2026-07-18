@@ -154,4 +154,22 @@ export default class Hashmap {
     }
     return valuesArray;
   }
+
+  entries() {
+    const valuesArray = [];
+    for (let i = 0; i < this.#buckets.length; i++) {
+      const bucket = this.#buckets[i];
+      if (bucket == undefined) {
+        continue;
+      }
+      let currentNode = bucket.head;
+      this.#traverseList(currentNode, (node) => {
+        const keyValue = [];
+        keyValue.push(node.key);
+        keyValue.push(node.value);
+        valuesArray.push(keyValue);
+      });
+    }
+    return valuesArray;
+  }
 }

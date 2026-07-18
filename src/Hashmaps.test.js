@@ -219,12 +219,46 @@ describe("Hashmap other methods testing", () => {
       [0, 1, 2, 3, 4, "mikay", "LINAA", 5, 6, 7, 8, 10, 9, 11, 12].sort,
     );
   });
-});
 
-// ["zero", 0],
-// ["one", 1],
-// ["two", 2],
-// ["three", 3],
-// ["four", 4],
-// ["rama", "mikay"],
-// ["sita", "LINAA"],
+  test("14 entries() returns an array that contains each key, value pair", () => {
+    expect(hashmap.entries().sort).toEqual(
+      [
+        ["zero", 0],
+        ["one", 1],
+        ["two", 2],
+        ["three", 3],
+        ["four", 4],
+        ["rama", "mikay"],
+        ["sita", "LINAA"],
+      ].sort,
+    );
+
+    hashmap.set("five", 5);
+    hashmap.set("six", 6);
+    hashmap.set("seven", 7);
+    hashmap.set("eight", 8);
+    hashmap.set("ten", 10);
+    hashmap.set("nine", 9);
+    hashmap.set("eleven", 11);
+    hashmap.set("twelve", 12);
+    expect(hashmap.entries().sort).toEqual(
+      [
+        ["zero", 0],
+        ["one", 1],
+        ["two", 2],
+        ["three", 3],
+        ["four", 4],
+        ["rama", "mikay"],
+        ["sita", "LINAA"],
+        ["five", 5],
+        ["six", 6],
+        ["seven", 7],
+        ["eight", 8],
+        ["ten", 10],
+        ["nine", 9],
+        ["eleven", 11],
+        ["twelve", 12],
+      ].sort,
+    );
+  });
+});
