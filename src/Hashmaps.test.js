@@ -51,10 +51,12 @@ describe("Hashmap hash and set testing", () => {
     hashmap.set("eight", 8);
     hashmap.set("nine", 9);
     hashmap.set("ten", 10);
-    hashmap.set("eleven", 11);
+
     expect(hashmap.buckets.length).toBe(16);
     expect(hashmap.capacity).toBe(16);
     expect(hashmap.buckets[14].head.value).toBe(3);
+
+    hashmap.set("eleven", 11);
 
     hashmap.set("twelve", 12);
     hashmap.set("?", 12);

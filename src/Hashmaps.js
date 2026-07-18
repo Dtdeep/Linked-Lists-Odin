@@ -43,10 +43,6 @@ export default class Hashmap {
     if (index < 0 || index >= this.#capacity) {
       throw new Error("Trying to access index out of bounds");
     }
-    const doubleCondition = this.#loadFactor * this.#capacity;
-    if (doubleCondition <= this.#numberOfNodes) {
-      this.#doubleBuckets();
-    }
 
     if (this.#buckets[index] === undefined) {
       const list = new LinkedList();
@@ -59,22 +55,12 @@ export default class Hashmap {
       this.#buckets[index].append(key, value);
       this.#numberOfNodes++;
     }
-  }
-}
 
-const hashmap = new Hashmap();
-hashmap.set("zero", 0);
-hashmap.set("one", 1);
-hashmap.set("two", 2);
-hashmap.set("three", 3);
-hashmap.set("four", 4);
-hashmap.set("five", 5);
-hashmap.set("six", 6);
-hashmap.set("seven", 7);
-hashmap.set("eight", 8);
-hashmap.set("nine", 9);
-hashmap.set("ten", 10);
-console.log("before", hashmap.hash("three"));
+    const doubleCondition = this.#loadFactor * this.#capacity;
+    if (doubleCondition <= this.#numberOfNodes) {
+      this.#doubleBuckets();
+    }
+  }
 
 hashmap.set("eleven", 11);
 hashmap.set("twelve", 12);
