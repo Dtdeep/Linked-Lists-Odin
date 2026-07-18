@@ -118,4 +118,40 @@ export default class Hashmap {
   get length() {
     return this.#numberOfNodes;
   }
+
+  clear() {
+    this.#numberOfNodes = 0;
+    this.#capacity = 16;
+    this.#buckets = [];
+  }
+
+  keys() {
+    const keysArray = [];
+    for (let i = 0; i < this.#buckets.length; i++) {
+      const bucket = this.#buckets[i];
+      if (bucket == undefined) {
+        continue;
+      }
+      let currentNode = bucket.head;
+      this.#traverseList(currentNode, (node) => {
+        keysArray.push(node.key);
+      });
+    }
+    return keysArray;
+  }
+
+  values() {
+    const valuesArray = [];
+    for (let i = 0; i < this.#buckets.length; i++) {
+      const bucket = this.#buckets[i];
+      if (bucket == undefined) {
+        continue;
+      }
+      let currentNode = bucket.head;
+      this.#traverseList(currentNode, (node) => {
+        valuesArray.push(node.value);
+      });
+    }
+    return valuesArray;
+  }
 }

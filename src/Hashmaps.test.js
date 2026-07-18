@@ -153,4 +153,78 @@ describe("Hashmap other methods testing", () => {
     hashmap.remove("three");
     expect(hashmap.length).toBe(7);
   });
+
+  test("11 clear() removes all entries in the map", () => {
+    hashmap.set("five", 5);
+    hashmap.set("six", 6);
+    hashmap.set("seven", 7);
+    hashmap.set("eight", 8);
+    hashmap.set("ten", 10);
+    hashmap.set("nine", 9);
+    hashmap.set("eleven", 11);
+    hashmap.set("twelve", 12);
+
+    hashmap.clear();
+    expect(hashmap.length).toBe(0);
+    expect(hashmap.capacity).toBe(16);
+    expect(hashmap.buckets.length).toBe(0);
+  });
+
+  test("12 keys() should return an array containing all keys in the hashmap", () => {
+    expect(hashmap.keys().sort).toEqual(
+      ["zero", "one", "two", "three", "four", "rama", "sita"].sort,
+    );
+    hashmap.set("five", 5);
+    hashmap.set("six", 6);
+    hashmap.set("seven", 7);
+    hashmap.set("eight", 8);
+    hashmap.set("ten", 10);
+    hashmap.set("nine", 9);
+    hashmap.set("eleven", 11);
+    hashmap.set("twelve", 12);
+    expect(hashmap.keys().sort).toEqual(
+      [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "rama",
+        "sita",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "ten",
+        "nine",
+        "eleven",
+        "twelve",
+      ].sort,
+    );
+  });
+
+  test("13 values() should return an array containing all the values.", () => {
+    expect(hashmap.values().sort).toEqual(
+      [0, 1, 2, 3, 4, "mikay", "LINAA"].sort,
+    );
+    hashmap.set("five", 5);
+    hashmap.set("six", 6);
+    hashmap.set("seven", 7);
+    hashmap.set("eight", 8);
+    hashmap.set("ten", 10);
+    hashmap.set("nine", 9);
+    hashmap.set("eleven", 11);
+    hashmap.set("twelve", 12);
+    expect(hashmap.values().sort).toEqual(
+      [0, 1, 2, 3, 4, "mikay", "LINAA", 5, 6, 7, 8, 10, 9, 11, 12].sort,
+    );
+  });
 });
+
+// ["zero", 0],
+// ["one", 1],
+// ["two", 2],
+// ["three", 3],
+// ["four", 4],
+// ["rama", "mikay"],
+// ["sita", "LINAA"],
