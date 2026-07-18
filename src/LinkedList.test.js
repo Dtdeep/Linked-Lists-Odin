@@ -39,6 +39,23 @@ describe.only("Test prepend and append to support node 'key' field", () => {
     list.editValue("cat3", "SIOPAO");
     expect(list.getTailValue()).toBe("SIOPAO");
   });
+
+  test("5 findIndexOfKey should return 0 when the key is in the head", () => {
+    expect(list.findIndexOfKey("cat1")).toBe(0);
+  });
+
+  test("5 findIndexOfKey should work when the key is in the tail", () => {
+    expect(list.findIndexOfKey("cat3")).toBe(2);
+  });
+
+  test("5 findIndexOfKey should work when the key wherever in the linkedlist", () => {
+    list.append("chiny", "chjingcong");
+    list.append("asdfasd", "chjingasdfcong");
+    list.append("chinfasdy", "chjingsadfcong");
+
+    expect(list.findIndexOfKey("asdfasd")).toBe(4);
+    expect(list.findIndexOfKey("chiny")).toBe(3);
+  });
 });
 
 describe("Test the prepend values and next in LinkedList", () => {

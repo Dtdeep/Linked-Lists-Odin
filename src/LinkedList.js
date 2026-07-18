@@ -138,7 +138,22 @@ export default class LinkedList {
     }
     return false;
   }
-  
+
+  findIndexOfKey(key) {
+    if (this.head !== undefined && this.head.key == key) {
+      return 0;
+    }
+
+    let currentNode = this.#head;
+    let i = 0;
+    while (currentNode.next != null) {
+      i++;
+      currentNode = currentNode.next;
+      if (currentNode.key == key) return i;
+    }
+    return -1;
+  }
+
   editValue(key, newValue) {
     if (!this.hasKey(key)) return undefined;
     let currentNode = this.#head;
