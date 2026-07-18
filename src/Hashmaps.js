@@ -14,6 +14,15 @@ export default class Hashmap {
     return hashCode;
   }
 
+  #traverseList(currentNode, callbackFunction) {
+    while (currentNode != null) {
+      const result = callbackFunction(currentNode);
+      if (result !== undefined) return result;
+      currentNode = currentNode.next;
+    }
+    return null;
+  }
+
   get capacity() {
     return this.#capacity;
   }
@@ -25,14 +34,14 @@ export default class Hashmap {
   #doubleBuckets() {
     this.#capacity = this.#capacity * 2;
     for (let i = 0; i < this.#buckets.length; i++) {
-      if (this.#buckets[i] == undefined) {
+      const bucket = this.#buckets[i];
+      if (bucket == undefined) {
         continue;
       }
-      let currentNode = this.#buckets[i].head;
-      while (currentNode != null) {
-        this.set(currentNode.key, currentNode.value);
-        currentNode = currentNode.next;
-      }
+      let currentNode = bucket.head;
+      this.#traverseList(currentNode, (node) => {
+        this.set(node.key, node.value);
+      });
     }
     //traverse through the entire buckets array, if its undefined continue
     //if it is a linkedList then traverse through the linked list
@@ -64,19 +73,44 @@ export default class Hashmap {
 
   get(key) {
     const index = this.hash(key);
-    if (this.#buckets[index] == undefined) {
-      console.log("not found1cat");
-      return null;
-    }
-    let currentNode = this.#buckets[index].head;
+    const bucket = this.#buckets[index];
+    if (bucket == undefined) return null;
 
-    while (currentNode !== null) {
-      if (currentNode.key == key) {
-        return currentNode.value;
+    let currentNode = bucket.head;
+    const result = this.#traverseList(currentNode, (node) => {
+      if (node.key == key) {
+        return node.value;
       }
-      currentNode = currentNode.next;
+    });
+
+    if (result === null) return false;
+    return result;
+  }
+
+  has(key) {
+    const hashedKey = this.hash(key);
+    const bucket = this.#buckets[hashedKey];
+    if (bucket === undefined) return false;
+    const found = this.#traverseList(bucket.head, (node) => {
+      if (node.key == key) return true;
+    });
+
+    if (found == null) return false;
+    return found;
+  }
+
+  remove(key) {
+    const hashedKey = this.hash(key);
+    const bucket = this.#buckets[hashedKey];
+    const keyExists = bucket.hasKey(key);
+    if (bucket === undefined) {
+      return false;
     }
-    console.log("not found");
-    return null;
+    if (keyExists) {
+      const indexOfKey = bucket.findIndexOfKey(key);
+      bucket.removeAt(indexOfKey);
+      return true;
+    }
+    return false;
   }
 }

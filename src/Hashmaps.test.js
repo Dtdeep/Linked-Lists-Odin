@@ -116,7 +116,33 @@ describe("Hashmap other methods testing", () => {
     expect(hashmap.get("mikayy")).toBe(null);
   });
 
-  test("4 has method takes a key as an argument and returns true or false based on whether or not the key is in the hash map.", () => {
+  test("5 has method takes a key as an argument and returns true or false based on whether or not the key is in the hash map.", () => {
     expect(hashmap.has("rama")).toBe(true);
+  });
+
+  test("6 the has method should return false when the key is not found in the hashmap", () => {
+    expect(hashmap.has("miayy")).toBe(false);
+  });
+
+  test("7 remove method should delete the entire node", () => {
+    expect(hashmap.remove("four")).toBe(true);
+    expect(hashmap.get("four")).toBe(false);
+  });
+
+  test("8 remove method should return false if key doesnt exist", () => {
+    expect(hashmap.remove("fasdfasd")).toBe(false);
+  });
+
+  test("9 removing everything should work", () => {
+    hashmap.remove("zero");
+    hashmap.remove("one");
+    hashmap.remove("two");
+    hashmap.remove("three");
+    hashmap.remove("four");
+    hashmap.remove("rama");
+    hashmap.remove("sita");
+
+    expect(hashmap.has("zero")).toBe(false);
+    expect(hashmap.has("rama")).toBe(false);
   });
 });
