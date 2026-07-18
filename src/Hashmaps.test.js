@@ -68,3 +68,55 @@ describe("Hashmap hash and set testing", () => {
     expect;
   });
 });
+
+describe("Hashmap other methods testing", () => {
+  let hashmap = "";
+  beforeEach(() => {
+    hashmap = new Hashmap();
+    hashmap.set("zero", 0);
+    hashmap.set("one", 1);
+    hashmap.set("two", 2);
+    hashmap.set("three", 3);
+    hashmap.set("four", 4);
+    hashmap.set("rama", "mikay");
+    hashmap.set("sita", "LINAA");
+  });
+  test("1 get method should return the node's value based on key", () => {
+    expect(hashmap.get("zero")).toBe(0);
+  });
+
+  test("2 get method should get the proper value even in collissions", () => {
+    expect(hashmap.get("rama")).toBe("mikay");
+    expect(hashmap.get("sita")).toBe("LINAA");
+  });
+
+  test("3 get method should work even when the hashmap's buckets double in size", () => {
+    hashmap.set("five", 5);
+    hashmap.set("six", 6);
+    hashmap.set("seven", 7);
+    hashmap.set("eight", 8);
+    hashmap.set("ten", 10);
+    hashmap.set("nine", 9);
+    hashmap.set("eleven", 11);
+    hashmap.set("twelve", 12);
+
+    console.log("twelbe", hashmap.hash("nine"));
+    console.log(hashmap.buckets[29]);
+    // expect(hashmap.get("five")).toBe(5);
+    expect(hashmap.get("ten")).toBe(10);
+    expect(hashmap.get("eleven")).toBe(11);
+    expect(hashmap.get("twelve")).toBe(12);
+    expect(hashmap.get("rama")).toBe("mikay");
+    expect(hashmap.get("sita")).toBe("LINAA");
+    expect(hashmap.get("nine")).toBe(9);
+  });
+
+  test("4 get method should return null if it is not in the hashmap", () => {
+    expect(hashmap.get("dfasadf")).toBe(null);
+    expect(hashmap.get("mikayy")).toBe(null);
+  });
+
+  test("4 has method takes a key as an argument and returns true or false based on whether or not the key is in the hash map.", () => {
+    expect(hashmap.has("rama")).toBe(true);
+  });
+});

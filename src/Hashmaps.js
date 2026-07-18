@@ -62,8 +62,21 @@ export default class Hashmap {
     }
   }
 
-hashmap.set("eleven", 11);
-hashmap.set("twelve", 12);
-hashmap.set("?", 13);
+  get(key) {
+    const index = this.hash(key);
+    if (this.#buckets[index] == undefined) {
+      console.log("not found1cat");
+      return null;
+    }
+    let currentNode = this.#buckets[index].head;
 
-console.log("before", hashmap.hash("three"));
+    while (currentNode !== null) {
+      if (currentNode.key == key) {
+        return currentNode.value;
+      }
+      currentNode = currentNode.next;
+    }
+    console.log("not found");
+    return null;
+  }
+}
