@@ -15,7 +15,14 @@ describe.only("Test prepend and append to support node 'key' field", () => {
     list.append("cat3", "Tilapio");
   });
 
-  console.log(list.toString());
+  test("toString method should work properly", () => {
+    expect(list.toString()).toBe(
+      "( cat1 : Mikay ) -> ( cat2 : Lina ) -> ( cat3 : Tilapio ) -> null",
+    );
+    list.pop();
+    list.pop();
+    expect(list.toString()).toBe("( cat3 : Tilapio ) -> null");
+  });
   test("1 Test the head should have a key", () => {
     expect(list.head.key).toBe("cat1");
   });

@@ -171,8 +171,8 @@ describe("Hashmap other methods testing", () => {
   });
 
   test("12 keys() should return an array containing all keys in the hashmap", () => {
-    expect(hashmap.keys().sort).toEqual(
-      ["zero", "one", "two", "three", "four", "rama", "sita"].sort,
+    expect(hashmap.keys().sort()).toEqual(
+      ["zero", "one", "two", "three", "four", "rama", "sita"].sort(),
     );
     hashmap.set("five", 5);
     hashmap.set("six", 6);
@@ -182,7 +182,7 @@ describe("Hashmap other methods testing", () => {
     hashmap.set("nine", 9);
     hashmap.set("eleven", 11);
     hashmap.set("twelve", 12);
-    expect(hashmap.keys().sort).toEqual(
+    expect(hashmap.keys().sort()).toEqual(
       [
         "zero",
         "one",
@@ -199,13 +199,13 @@ describe("Hashmap other methods testing", () => {
         "nine",
         "eleven",
         "twelve",
-      ].sort,
+      ].sort(),
     );
   });
 
   test("13 values() should return an array containing all the values.", () => {
-    expect(hashmap.values().sort).toEqual(
-      [0, 1, 2, 3, 4, "mikay", "LINAA"].sort,
+    expect(hashmap.values().sort()).toEqual(
+      [0, 1, 2, 3, 4, "mikay", "LINAA"].sort(),
     );
     hashmap.set("five", 5);
     hashmap.set("six", 6);
@@ -215,13 +215,15 @@ describe("Hashmap other methods testing", () => {
     hashmap.set("nine", 9);
     hashmap.set("eleven", 11);
     hashmap.set("twelve", 12);
-    expect(hashmap.values().sort).toEqual(
-      [0, 1, 2, 3, 4, "mikay", "LINAA", 5, 6, 7, 8, 10, 9, 11, 12].sort,
+    expect(hashmap.values().sort()).toEqual(
+      [0, 1, 2, 3, 4, "mikay", "LINAA", 5, 6, 7, 8, 10, 9, 11, 12].sort(),
     );
+
+    expect(hashmap.length).toBe(15);
   });
 
   test("14 entries() returns an array that contains each key, value pair", () => {
-    expect(hashmap.entries().sort).toEqual(
+    expect(hashmap.entries().sort()).toEqual(
       [
         ["zero", 0],
         ["one", 1],
@@ -230,7 +232,7 @@ describe("Hashmap other methods testing", () => {
         ["four", 4],
         ["rama", "mikay"],
         ["sita", "LINAA"],
-      ].sort,
+      ].sort(),
     );
 
     hashmap.set("five", 5);
@@ -241,7 +243,7 @@ describe("Hashmap other methods testing", () => {
     hashmap.set("nine", 9);
     hashmap.set("eleven", 11);
     hashmap.set("twelve", 12);
-    expect(hashmap.entries().sort).toEqual(
+    expect(hashmap.entries().sort()).toEqual(
       [
         ["zero", 0],
         ["one", 1],
@@ -258,7 +260,43 @@ describe("Hashmap other methods testing", () => {
         ["nine", 9],
         ["eleven", 11],
         ["twelve", 12],
-      ].sort,
+      ].sort(),
+    );
+  });
+
+  test("15 entries() returns an array that contains each key, value pair 2", () => {
+    const test = new Hashmap();
+    test.set("apple", "red");
+    test.set("banana", "yellow");
+    test.set("carrot", "orange");
+    test.set("dog", "brown");
+    test.set("elephant", "gray");
+    test.set("frog", "green");
+    test.set("grape", "purple");
+    test.set("hat", "black");
+    test.set("ice cream", "white");
+    test.set("jacket", "blue");
+    test.set("kite", "pink");
+    test.set("lion", "golden");
+    test.set("apple", "mikayy");
+    test.set("banana", "bahoo");
+    test.set("ice sdfsdcream", "white");
+    expect(test.entries().sort()).toEqual(
+      [
+        ["apple", "mikayy"],
+        ["banana", "bahoo"],
+        ["carrot", "orange"],
+        ["dog", "brown"],
+        ["elephant", "gray"],
+        ["frog", "green"],
+        ["grape", "purple"],
+        ["hat", "black"],
+        ["ice cream", "white"],
+        ["jacket", "blue"],
+        ["kite", "pink"],
+        ["lion", "golden"],
+        ["ice sdfsdcream", "white"],
+      ].sort(),
     );
   });
 });

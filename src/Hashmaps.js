@@ -3,7 +3,6 @@ export default class Hashmap {
   #loadFactor = 0.75;
   #capacity = 16;
   #buckets = [];
-  #numberOfNodes = 0;
 
   hash(key) {
     let hashCode = 0;
@@ -33,8 +32,11 @@ export default class Hashmap {
 
   #doubleBuckets() {
     this.#capacity = this.#capacity * 2;
-    for (let i = 0; i < this.#buckets.length; i++) {
-      const bucket = this.#buckets[i];
+    const oldBucket = this.#buckets;
+    this.#buckets = [];
+
+    for (let i = 0; i < oldBucket.length; i++) {
+      const bucket = oldBucket[i];
       if (bucket == undefined) {
         continue;
       }
@@ -64,7 +66,7 @@ export default class Hashmap {
     }
 
     const doubleCondition = this.#loadFactor * this.#capacity;
-    if (doubleCondition <= this.#numberOfNodes) {
+    if (doubleCondition <= this.length) {
       this.#doubleBuckets();
     }
   }
@@ -113,18 +115,16 @@ export default class Hashmap {
   }
 
   get length() {
-    this.#numberOfNodes = 0;
+    let numberOfNodes = 0;
     for (let i = 0; i < this.#buckets.length; i++) {
       const bucket = this.#buckets[i];
       if (bucket == undefined) {
         continue;
       }
-      let currentNode = bucket.head;
-      this.#traverseList(currentNode, () => {
-        this.#numberOfNodes++;
-      });
+
+      numberOfNodes += bucket.size;
     }
-    return this.#numberOfNodes;
+    return numberOfNodes;
   }
 
   clear() {
