@@ -57,12 +57,10 @@ export default class Hashmap {
       const list = new LinkedList();
       list.append(key, value);
       this.#buckets[index] = list;
-      this.#numberOfNodes++;
     } else if (this.#buckets[index].hasKey(key)) {
       this.#buckets[index].editValue(key, value);
     } else {
       this.#buckets[index].append(key, value);
-      this.#numberOfNodes++;
     }
 
     const doubleCondition = this.#loadFactor * this.#capacity;
@@ -109,18 +107,27 @@ export default class Hashmap {
     if (keyExists) {
       const indexOfKey = bucket.findIndexOfKey(key);
       bucket.removeAt(indexOfKey);
-      this.#numberOfNodes--;
       return true;
     }
     return false;
   }
 
   get length() {
+    this.#numberOfNodes = 0;
+    for (let i = 0; i < this.#buckets.length; i++) {
+      const bucket = this.#buckets[i];
+      if (bucket == undefined) {
+        continue;
+      }
+      let currentNode = bucket.head;
+      this.#traverseList(currentNode, () => {
+        this.#numberOfNodes++;
+      });
+    }
     return this.#numberOfNodes;
   }
 
   clear() {
-    this.#numberOfNodes = 0;
     this.#capacity = 16;
     this.#buckets = [];
   }
